@@ -22,11 +22,22 @@ VALUE cLogger;
 
 /* --- Options Class --- */
 
+static void deallocate_options(opt_t* options);
+static void mark_options(opt_t* options __attribute__((__unused__)));
+static const rb_data_type_t options_data_type = {
+  .wrap_struct_name = "wapiti options",
+  .function = {
+    .dfree = (void (*)(void *))deallocate_options,
+    .dmark = (void (*)(void *))mark_options,
+  },
+  .flags = RUBY_TYPED_FREE_IMMEDIATELY,
+};
+
 // Auxiliary Methods
 
 static opt_t *get_options(VALUE self) {
   opt_t *options;
-  Data_Get_Struct(self, opt_t, options);
+  TypedData_Get_Struct(self, opt_t, &options_data_type, options);
   return options;
 }
 
@@ -71,7 +82,7 @@ static void deallocate_options(opt_t* options) {
 
 static VALUE allocate_options(VALUE self) {
   opt_t* options = malloc(sizeof(opt_t));
-  return Data_Wrap_Struct(self, mark_options, deallocate_options, options);
+  return TypedData_Wrap_Struct(self, &options_data_type, options);
 }
 
 static VALUE initialize_options(int argc, VALUE *argv, VALUE self) {
@@ -586,11 +597,22 @@ void Init_options() {
 
 /* --- Model Class --- */
 
+static void deallocate_model(mdl_t *model);
+static void mark_model(mdl_t *model __attribute__((__unused__)));
+static const rb_data_type_t model_data_type = {
+  .wrap_struct_name = "wapiti model",
+  .function = {
+    .dfree = (void (*)(void *))deallocate_model,
+    .dmark = (void (*)(void *))mark_model,
+  },
+  .flags = RUBY_TYPED_FREE_IMMEDIATELY,
+};
+
 // Auxiliary Methods
 
 static mdl_t *get_model(VALUE self) {
   mdl_t *model;
-  Data_Get_Struct(self, mdl_t, model);
+  TypedData_Get_Struct(self, mdl_t, &model_data_type, model);
   return model;
 }
 
@@ -609,7 +631,7 @@ static void deallocate_model(mdl_t *model) {
 
 static VALUE allocate_model(VALUE self) {
   mdl_t *model = mdl_new(rdr_new(false));
-  return Data_Wrap_Struct(self, mark_model, deallocate_model, model);
+  return TypedData_Wrap_Struct(self, &model_data_type, model);
 }
 
 static VALUE model_set_options(VALUE self, VALUE rb_options) {

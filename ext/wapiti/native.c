@@ -448,7 +448,7 @@ static VALUE options_set_type(VALUE self, VALUE rb_string) {
 }
 
 
-void Init_options() {
+void Init_options(void) {
   cOptions = rb_define_class_under(mWapiti, "Options", rb_cObject);
   rb_define_alloc_func(cOptions, allocate_options);
 
@@ -1124,7 +1124,7 @@ static VALUE model_label(VALUE self, VALUE data) {
   return result;
 }
 
-static void Init_model() {
+static void Init_model(void) {
   cModel = rb_define_class_under(mWapiti, "Model", rb_cObject);
   rb_define_alloc_func(cModel, allocate_model);
   rb_define_attr(cModel, "options", 1, 0);
@@ -1146,7 +1146,7 @@ static void Init_model() {
 
 /* --- Wapiti Extension Entry Point --- */
 
-void Init_native() {
+void Init_native(void) {
   mWapiti = rb_const_get(rb_mKernel, rb_intern("Wapiti"));
   mNative = rb_define_module_under(mWapiti, "Native");
 
